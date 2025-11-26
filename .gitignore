@@ -1,0 +1,7 @@
+.idea/
+.vscode/
+.DS_Store
+
+build/
+node_modules/
+.gitlab-ci-local/

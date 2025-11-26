@@ -1,0 +1,38 @@
+## Architecture du projet
+
+Voici le diagramme de composant de notre application : 
+
+image:componentDiagram.png[]
+
+Voici l'architecture du code : 
+
+```
+src/
+
+└── com/
+└── mininet/
+    ├── Interface/        
+    │   ├── IAuth.java
+    │   ├── IPost.java
+    │   ├── IFollower.java
+    │   ├── IFollowerRead.java
+    │   ├── IMessaging.java
+    │   ├── INotification.java
+    │   └── IBD.java     <-- Interface générique pour la DB
+    │
+    ├── components/          
+    │   ├── UserManager.java
+    │   ├── PostManager.java
+    │   ├── FollowerManager.java
+    │   ├── MessageManager.java
+    │   ├── NotificationService.java
+    │   └── BD.java
+    │
+    ├── models/          
+    │   ├── User.java
+    │   └── Post.java
+    │   └── ...
+    │
+    └── MainConfiguration.java <-- Le "main" qui joue le rôle de la GLUE ACME
+```
+
