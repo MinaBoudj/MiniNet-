@@ -1,0 +1,99 @@
+body {
+  background-color: #fafafa;
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  width: 350px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 40px;
+  border: 1px solid #dbdbdb;
+  background: white;
+  border-radius: 8px;
+}
+
+.logo {
+  font-family: "Billabong", cursive;
+  font-size: 50px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #dbdbdb;
+  border-radius: 5px;
+  background: #fafafa;
+  font-size: 14px;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.show-btn {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  background: none;
+  border: none;
+  color: #385185;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #0095f6;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.divider {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #8e8e8e;
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.divider span {
+  padding: 0 15px;
+}
+
+.forgot {
+  color: #00376b;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.signup-box {
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
+
+.signup-box a {
+  color: #0095f6;
+  font-weight: bold;
+}
