@@ -6,9 +6,11 @@
       Inscrivez-vous pour rester connectés avec vos amis.
     </p>
 
-    <div class="divider"><span>OU</span></div>
+    <div class="divider">
+      <span>OU</span>
+    </div>
 
-    <form class="register-form">
+    <form class="register-form" (submit)="$event.preventDefault()">
 
       <input
         type="text"
@@ -18,25 +20,26 @@
       />
 
       <input
-        type="password"
-        placeholder="Mot de passe"
-        [(ngModel)]="password"
-        name="password"
-      />
-
-      <input
         type="text"
         placeholder="Nom de profil"
         [(ngModel)]="username"
         name="username"
       />
 
-      <p class="info-text">
-        En vous inscrivant, vous acceptez nos conditions générales.
-      </p>
+      <input
+        type="password"
+        placeholder="Mot de passe"
+        [(ngModel)]="password"
+        name="password"
+      />
 
-      <button type="button" class="submit-btn" (click)="goToLogin()">
-        S'inscrire
+      <button
+        type="button"
+        class="submit-btn"
+        (click)="register()"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Création...' : 'Créer un compte' }}
       </button>
 
     </form>
