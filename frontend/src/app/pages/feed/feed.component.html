@@ -1,1 +1,82 @@
-<p>feed works!</p>
+<div class="feed-page">
+
+  <!-- BARRE LATERALE GAUCHE -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      MiniNet
+    </div>
+
+    <nav class="sidebar-menu">
+      <button class="menu-item">
+        <span class="icon">🏠</span>
+        <span>Accueil</span>
+      </button>
+
+      <!-- Messages renvoie vers la page /friends -->
+      <button class="menu-item" routerLink="/friends">
+        <span class="icon">💬</span>
+        <span>Messages</span>
+      </button>
+
+      <button class="menu-item">
+        <span class="icon">❤️</span>
+        <span>Notifications</span>
+      </button>
+
+      <button class="menu-item">
+        <span class="icon">➕</span>
+        <span>Créer</span>
+      </button>
+
+      <button class="menu-item">
+        <span class="icon">👤</span>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ZONE PRINCIPALE : FEED UNIQUEMENT -->
+  <div class="main-area">
+
+    <header class="feed-header">
+      <h1 class="logo">MiniNet</h1>
+    </header>
+
+    <main class="feed-main">
+
+      <div class="post" *ngFor="let post of posts">
+
+        <!-- Auteur -->
+        <div class="post-header">
+          <img class="avatar" [src]="post.avatarUrl" alt="">
+          <div>
+            <div class="author">{{ post.author }}</div>
+            <div class="time">{{ post.timeAgo }}</div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="post-image">
+          <img [src]="post.imageUrl" alt="">
+        </div>
+
+        <!-- Actions -->
+        <div class="post-actions">
+          <button (click)="toggleLike(post)">
+            {{ post.liked ? "❤️" : "🤍" }}
+          </button>
+        </div>
+
+        <!-- Info -->
+        <div class="post-info">
+          <div class="likes">{{ post.likes }} j’aime</div>
+          <div class="caption">
+            <b>{{ post.author }}</b> {{ post.caption }}
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>

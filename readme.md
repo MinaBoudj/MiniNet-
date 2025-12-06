@@ -16,7 +16,7 @@ Il comprend :
 - Une **page Feed** affichée après la connexion (`/feed`)
 - Une navigation gérée par **Angular Router**
 
-### ▶Lancer le frontend
+### Lancer le frontend
 
 Dans le dossier du projet frontend :
 
@@ -24,5 +24,5 @@ Dans le dossier du projet frontend :
 npm install
 npm start
 
-##L’application sera accessible sur :
+## L’application sera accessible sur :
  http://localhost:4200
