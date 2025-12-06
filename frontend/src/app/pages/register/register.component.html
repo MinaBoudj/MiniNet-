@@ -3,47 +3,40 @@
     <h1 class="logo">MiniNet</h1>
 
     <p class="subtitle">
-      Inscrivez-vous pour voir les photos et pour rester connectés avec vos amis.
+      Inscrivez-vous pour rester connectés avec vos amis.
     </p>
 
-    <div class="divider">
-      <span>OU</span>
-    </div>
+    <div class="divider"><span>OU</span></div>
 
     <form class="register-form">
 
       <input
         type="text"
-        placeholder="Numéro de mobile ou e-mail"
+        placeholder="Email"
+        [(ngModel)]="email"
+        name="email"
       />
 
       <input
         type="password"
         placeholder="Mot de passe"
-      />
-
-      <input
-        type="text"
-        placeholder="Nom complet"
+        [(ngModel)]="password"
+        name="password"
       />
 
       <input
         type="text"
         placeholder="Nom de profil"
+        [(ngModel)]="username"
+        name="username"
       />
 
       <p class="info-text">
-        En vous inscrivant, vous acceptez nos Conditions générales.
-        Découvrez comment MiniNet utilise et protège vos données.
+        En vous inscrivant, vous acceptez nos conditions générales.
       </p>
 
-      <!-- Bouton suivant -->
-      <button
-        type="button"
-        class="submit-btn"
-        (click)="goToLogin()"
-      >
-        Suivant
+      <button type="button" class="submit-btn" (click)="goToLogin()">
+        S'inscrire
       </button>
 
     </form>

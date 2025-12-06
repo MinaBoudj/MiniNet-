@@ -1,5 +1,5 @@
 /* LAYOUT GENERAL — mode clair */
-.feed-page {
+.feed-container {
   display: flex;
   min-height: 100vh;
   background: #fafafa;       /* fond gris clair */
@@ -8,7 +8,7 @@
 }
 
 /* SIDEBAR GAUCHE (style Instagram light) */
-.sidebar {
+.navbar {
   width: 240px;
   padding: 20px 16px;
   border-right: 1px solid #dbdbdb;
@@ -19,12 +19,12 @@
   color: #000;
 }
 
-.sidebar-logo {
+.navbar-brand {
   font-size: 24px;
   font-weight: 700;
 }
 
-.sidebar-menu {
+.navbar-brand {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -73,7 +73,7 @@
   border-bottom: 1px solid #dbdbdb;
   display: flex;
   justify-content: center;
-  background: #ffffff;       
+  background: #ffffff;
   margin-bottom: 24px;
 }
 
@@ -254,3 +254,6 @@
   cursor: pointer;
   font-size: 14px;
 }
+
+/*
+*/

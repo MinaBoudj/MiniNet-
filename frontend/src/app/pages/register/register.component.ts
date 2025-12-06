@@ -1,19 +1,29 @@
 import { Component } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { UserService } from '../../services/user/user.service';
+import {FormsModule} from "@angular/forms";
+import {CommonModule} from "@angular/common";
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [RouterModule, CommonModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
 export class RegisterComponent {
 
-  constructor(private router: Router) {}
+  email = '';
+  username = '';
+  password = '';
 
-  goToLogin(): void {
-    this.router.navigate(['/login']);
+  constructor(private userService: UserService, private router: Router) {}
+
+  goToLogin() {
+    this.userService.register(this.email, this.username, this.password)
+      .subscribe(user => {
+        alert('Inscription réussie !');
+        this.router.navigate(['/login']);
+      });
   }
 }

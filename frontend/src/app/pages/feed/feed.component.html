@@ -1,41 +1,31 @@
 <div class="feed-page">
 
-  <!-- BARRE LATERALE GAUCHE -->
   <aside class="sidebar">
-    <div class="sidebar-logo">
-      MiniNet
-    </div>
+    <div class="sidebar-logo">MiniNet</div>
 
     <nav class="sidebar-menu">
       <button class="menu-item">
-        <span class="icon">🏠</span>
-        <span>Accueil</span>
+        <span class="icon">🏠</span> Accueil
       </button>
 
-      <!-- Messages renvoie vers la page /friends -->
       <button class="menu-item" routerLink="/friends">
-        <span class="icon">💬</span>
-        <span>Messages</span>
+        <span class="icon">💬</span> Messages
       </button>
 
       <button class="menu-item">
-        <span class="icon">❤️</span>
-        <span>Notifications</span>
+        <span class="icon">❤️</span> Notifications
       </button>
 
       <button class="menu-item">
-        <span class="icon">➕</span>
-        <span>Créer</span>
+        <span class="icon">➕</span> Créer
       </button>
 
       <button class="menu-item">
-        <span class="icon">👤</span>
-        <span>Profil</span>
+        <span class="icon">👤</span> Profil
       </button>
     </nav>
   </aside>
 
-  <!-- ZONE PRINCIPALE : FEED UNIQUEMENT -->
   <div class="main-area">
 
     <header class="feed-header">
@@ -46,28 +36,24 @@
 
       <div class="post" *ngFor="let post of posts">
 
-        <!-- Auteur -->
         <div class="post-header">
-          <img class="avatar" [src]="post.avatarUrl" alt="">
+          <img class="avatar" [src]="post.avatarUrl" />
           <div>
             <div class="author">{{ post.author }}</div>
             <div class="time">{{ post.timeAgo }}</div>
           </div>
         </div>
 
-        <!-- Image -->
         <div class="post-image">
-          <img [src]="post.imageUrl" alt="">
+          <img [src]="post.imageUrl" />
         </div>
 
-        <!-- Actions -->
         <div class="post-actions">
           <button (click)="toggleLike(post)">
             {{ post.liked ? "❤️" : "🤍" }}
           </button>
         </div>
 
-        <!-- Info -->
         <div class="post-info">
           <div class="likes">{{ post.likes }} j’aime</div>
           <div class="caption">
