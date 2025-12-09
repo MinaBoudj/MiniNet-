@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {catchError, Observable, of, throwError} from 'rxjs';
 import { User } from '../../models/user.model';
 
@@ -23,7 +23,6 @@ export class UserService {
     );
   }
 
-
   register(email: string, username: string, password: string): Observable<User> {
     return this.http.post<User>('/api/auth/register', {
       email,
@@ -31,4 +30,13 @@ export class UserService {
       password
     });
   }
+
+  searchUsers(term: string) {
+    return this.http.get<User[]>(`/api/auth/search?username=${term}`);
+  }
+
+  getUserById(id: number) {
+    return this.http.get<User>(`/api/auth/${id}`);
+  }
+
 }

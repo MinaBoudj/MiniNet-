@@ -1,0 +1,104 @@
+/**************************************
+ * 📌 PANEL FOLLOWERS (Colonne de droite)
+ **************************************/
+.sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 15px;
+  width: 100%;
+}
+
+/**************************************
+ * 👤 Profil miniature
+ **************************************/
+.profile-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-mini .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.profile-mini .info .username {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.profile-mini .info .email {
+  font-size: 13px;
+  color: #666;
+}
+
+/**************************************
+ * 🏷️ Titre "Vos followers"
+ **************************************/
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.see-all {
+  font-size: 13px;
+  color: #0095f6;
+  cursor: pointer;
+}
+
+/**************************************
+ * 👥 Liste des followers
+ **************************************/
+.followers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.follow-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.follow-item:hover {
+  background: #fafafa;
+}
+
+.avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.follow-info .username {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.follow-info .subtitle {
+  font-size: 12px;
+  color: #888;
+}
+
+/**************************************
+ * 📭 Message "Aucun follower"
+ **************************************/
+.no-followers {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  padding-top: 10px;
+}

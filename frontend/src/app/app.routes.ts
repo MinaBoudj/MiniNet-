@@ -12,7 +12,7 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
 
   { path: 'feed', component: FeedComponent },
-  { path: 'friends', component: FollowersComponent },
+  { path: 'followers', component: FollowersComponent },
 
   { path: '**', redirectTo: 'login' }
 ];

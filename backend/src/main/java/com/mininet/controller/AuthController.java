@@ -5,6 +5,8 @@ import com.mininet.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -34,4 +36,12 @@ public class AuthController {
             return ResponseEntity.status(400).body(e.getMessage());
         }
     }
+    
+    // Port: search_user
+    @GetMapping("/search")
+    public ResponseEntity<?> searchUsers(@RequestParam String username) {
+        List<UserDTO> users = userManager.searchUsers(username);
+        return ResponseEntity.ok(users);
+    }
+
 }

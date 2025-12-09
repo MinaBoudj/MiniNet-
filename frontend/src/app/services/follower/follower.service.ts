@@ -24,6 +24,7 @@ export class FollowerService {
   }
 
   listFollowers(userId: number): Observable<number[]> {
-    return this.http.get<number[]>(`/api/followers/${userId}`);
+    return this.http.get<number[]>(`/api/followers/list/${userId}`);
   }
+
 }

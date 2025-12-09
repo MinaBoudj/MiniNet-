@@ -25,7 +25,7 @@ public class PostController {
     }
 
     // Port: send_getFollowersPosts (display_feed)
-    @GetMapping("/feed/{userId}")
+    @GetMapping("/followers/{userId}")
     public ResponseEntity<List<PostDTO>> getFeed(@PathVariable Long userId) {
         List<PostDTO> posts = postManager.receiveGetFollowersPosts(userId);
         return ResponseEntity.ok(posts);
