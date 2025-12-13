@@ -1,0 +1,139 @@
+<div class="messages-page">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="messages-sidebar">
+
+    <!-- HEADER -->
+    <div class="sidebar-header">
+      <h2>Messages</h2>
+
+      <button class="new-conv-btn" (click)="openNewConversation()">
+        ✏️
+      </button>
+    </div>
+
+    <!-- RECHERCHE -->
+    <div class="sidebar-search">
+      <input type="text" placeholder="Rechercher..." />
+    </div>
+
+    <!-- LISTE DES CONVERSATIONS -->
+    <div class="conversation-list">
+
+      <!-- AUCUNE CONVERSATION -->
+      <div *ngIf="conversations.length === 0" class="no-conv">
+        <p>Aucune conversation</p>
+        <button (click)="openNewConversation()">
+          Démarrer une conversation
+        </button>
+      </div>
+
+      <!-- CONVERSATIONS -->
+      <div
+        *ngFor="let c of conversations"
+        class="conversation-item"
+        [class.active]="selectedConv?.id === c.id"
+        (click)="openConversation(c)"
+      >
+        <div class="avatar">
+          {{ c.otherUsername[0] || '?' }}
+        </div>
+
+        <div class="username">
+          {{ c.otherUsername || 'Utilisateur' }}
+        </div>
+
+        <div class="last-message">
+          {{ c.lastMessage || 'Aucun message' }}
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ================= CONTENU ================= -->
+  <main class="messages-content">
+
+    <!-- ÉTAT VIDE -->
+    <div *ngIf="!selectedConv" class="empty-state">
+      <div class="empty-icon">✈️</div>
+      <h3>Vos messages</h3>
+      <p>Envoyez des messages privés à un(e) ami(e)</p>
+      <button class="start-conv-btn" (click)="openNewConversation()">
+        Envoyer un message
+      </button>
+    </div>
+
+    <!-- CONVERSATION -->
+    <div *ngIf="selectedConv" class="conversation-view">
+
+      <!-- HEADER -->
+      <div class="conversation-header">
+        {{ selectedConv.otherUsername || 'Discussion' }}
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="messages-list">
+        <div
+          *ngFor="let m of messages"
+          class="message"
+          [class.mine]="m.senderId === currentUserId"
+        >
+          {{ m.content }}
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="message-input">
+        <input
+          type="text"
+          [(ngModel)]="newMessage"
+          placeholder="Écrire un message..."
+          (keyup.enter)="send()"
+        />
+        <button (click)="send()">Envoyer</button>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- ================= MODAL NOUVELLE CONVERSATION ================= -->
+<div class="modal-backdrop" *ngIf="showNewConvModal">
+
+  <div class="modal">
+
+    <h3>Nouveau message</h3>
+
+    <input
+      type="text"
+      [(ngModel)]="searchUser"
+      placeholder="Rechercher..."
+    />
+
+    <div class="user-list">
+      <div
+        class="user-item"
+        *ngFor="let u of followingUsers"
+        (click)="startConversation(u)"
+      >
+        <div class="avatar">
+          {{ u.username[0] | uppercase }}
+        </div>
+        <span>{{ u.username }}</span>
+      </div>
+
+      <div *ngIf="followingUsers.length === 0" class="no-following">
+        Vous ne suivez personne
+      </div>
+    </div>
+
+    <button class="close-btn" (click)="closeModal()">Fermer</button>
+
+  </div>
+
+</div>

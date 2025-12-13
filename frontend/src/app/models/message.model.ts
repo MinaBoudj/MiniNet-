@@ -1,8 +1,6 @@
 export interface Message {
   id: number;
+  conversationId: number;
   senderId: number;
-  receiverId: number;
   content: string;
-  readStatus: boolean;
-  createdAt: number;
 }

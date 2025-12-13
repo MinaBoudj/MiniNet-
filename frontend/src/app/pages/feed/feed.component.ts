@@ -40,9 +40,6 @@ export class FeedComponent implements OnInit {
   currentUserAvatarUrl = '';
   currentUserId!: number;
 
-  newPostContent = '';
-  newPostImageUrl = '';
-  isPosting = false;
   isLoadingPosts = false;
 
   // recherche d'utilisateurs
@@ -151,7 +148,7 @@ export class FeedComponent implements OnInit {
     return {
       id: p.id,
       userId: p.userId,
-      author: 'Utilisateur ' + p.userId, // tu pourras appeler /api/users/{id} si tu veux le vrai username
+      author: p.username,
       avatarUrl: `https://i.pravatar.cc/150?u=${p.userId}`,
       timeAgo: this.computeTimeAgo(p.createdAt),
       imageUrl: p.imageUrl || undefined,

@@ -6,6 +6,7 @@ import com.mininet.dto.PostDTO;
 import com.mininet.entity.Post;
 import com.mininet.repository.PostRepository;
 import com.mininet.repository.FollowerRepository;
+import com.mininet.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -19,6 +20,9 @@ public class PostManager {
 
     @Autowired
     private FollowerRepository followerRepository;
+    
+    @Autowired
+    private UserRepository userRepository;
 
     // Port: receive_createPost
     public void receiveCreatePost(Long userId, String content, String imageUrl) {
@@ -60,7 +64,11 @@ public class PostManager {
         dto.setCreatedAt(post.getCreatedAt());
         dto.setImageUrl(post.getImageUrl());
 
+        userRepository.findById(post.getUserId())
+                .ifPresent(u -> dto.setUsername(u.getUsername()));
+
         return dto;
     }
+
 
 }

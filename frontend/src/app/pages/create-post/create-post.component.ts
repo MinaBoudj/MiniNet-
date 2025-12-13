@@ -1,10 +1,8 @@
-import { Component, Inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { PostService } from '../../services/post/post.service';
-import { PLATFORM_ID } from '@angular/core';
-import { User } from '../../models/user.model';
+import {PostService} from "../../services/post/post.service";
 
 @Component({
   selector: 'app-create-post',
@@ -16,50 +14,32 @@ import { User } from '../../models/user.model';
 export class CreatePostComponent {
 
   content = '';
-  imageUrl = '';
-  isPosting = false;
-  currentUserId!: number;
+  selectedFile: File | null = null;
+  userId!: number;
 
   constructor(
     private postService: PostService,
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
+    private router: Router
   ) {
-    if (isPlatformBrowser(this.platformId)) {
-      const user: User = JSON.parse(localStorage.getItem('USER')!);
-      this.currentUserId = user.id;
+    const user = JSON.parse(localStorage.getItem('USER')!);
+    this.userId = user.id;
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
     }
   }
 
-  selectedFile!: File;
-  imagePreview!: string;
-
-  onFileSelected(event: any) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    this.selectedFile = file;
-
-    // preview locale
-    const reader = new FileReader();
-    reader.onload = () => {
-      this.imagePreview = reader.result as string;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  publish(): void {
-    if (!this.content.trim()) return;
-
+  publish() {
     const formData = new FormData();
-    formData.append('userId', this.currentUserId.toString());
+    formData.append('userId', this.userId.toString());
     formData.append('content', this.content);
 
     if (this.selectedFile) {
       formData.append('image', this.selectedFile);
     }
-
-    this.isPosting = true;
 
     this.postService.createPostWithImage(formData).subscribe({
       next: () => {
@@ -67,10 +47,11 @@ export class CreatePostComponent {
       },
       error: () => {
         alert('Erreur lors de la publication');
-        this.isPosting = false;
       }
     });
   }
 
-
+  cancel() {
+    this.router.navigate(['/feed']);
+  }
 }

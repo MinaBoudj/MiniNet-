@@ -1,34 +1,35 @@
-<div class="create-post">
+<div class="create-post-page">
+  <div class="create-post-card">
 
-  <h2>Créer une publication</h2>
+    <h2>Créer une publication</h2>
 
-  <!-- Upload image -->
-  <input
-    type="file"
-    accept="image/*"
-    (change)="onFileSelected($event)"
-  />
+    <!-- TEXTE -->
+    <textarea
+      [(ngModel)]="content"
+      placeholder="Écrivez une légende..."
+      rows="3"
+      class="caption-input">
+    </textarea>
 
-  <!-- Preview -->
-  <img
-    *ngIf="imagePreview"
-    [src]="imagePreview"
-    class="preview"
-  />
+    <!-- IMAGE -->
+    <div class="image-upload">
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+      />
+    </div>
 
-  <!-- Texte -->
-  <textarea
-    placeholder="Écrivez une légende..."
-    [(ngModel)]="content"
-    rows="4"
-  ></textarea>
+    <!-- BOUTONS -->
+    <div class="actions">
+      <button class="cancel-btn" (click)="cancel()">Abandonner</button>
+      <button
+        class="publish-btn"
+        [disabled]="!selectedFile"
+        (click)="publish()">
+        Publier
+      </button>
+    </div>
 
-  <!-- Publier -->
-  <button
-    [disabled]="!content.trim() || isPosting"
-    (click)="publish()"
-  >
-    {{ isPosting ? 'Publication...' : 'Publier' }}
-  </button>
-
+  </div>
 </div>
