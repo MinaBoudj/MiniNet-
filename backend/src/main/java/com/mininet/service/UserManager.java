@@ -9,6 +9,7 @@ import com.mininet.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.nio.channels.FileChannel;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -37,12 +38,6 @@ public class UserManager {
         return convertToDTO(savedUser);
     }
     
-    // Port : search_user
-    public Optional<UserDTO> receiveSearchUser(String username) {
-        Optional<User> user = userRepository.findByUsername(username);
-        return user.map(this::convertToDTO);
-    }
-
     // Port: send_queryLogin (calls DataBase)
     private Optional<UserDTO> queryLogin(String email, String password) {
         Optional<User> user = userRepository.findByEmail(email);
@@ -69,4 +64,5 @@ public class UserManager {
         return new UserDTO(user.getId(), user.getEmail(), user.getUsername(),
                 user.getBio(), user.getCreatedAt());
     }
+
 }

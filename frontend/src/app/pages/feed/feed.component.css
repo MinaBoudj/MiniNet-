@@ -172,6 +172,13 @@
   background: #007acb;
 }
 
+.follow-btn.following {
+  background-color: #e5e7eb;
+  color: #111;
+  cursor: default;
+}
+
+
 /* Zone scrollable du contenu */
 .post-list {
   flex: 1;

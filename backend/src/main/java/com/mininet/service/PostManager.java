@@ -38,12 +38,14 @@ public class PostManager {
 
     // Port: receive_getFollowersPosts
     public List<PostDTO> receiveGetFollowersPosts(Long userId) {
-        List<Long> followerIds = getFollowersList(userId);
-        followerIds.add(userId); // Include own posts
 
-        return postRepository.findAllByOrderByCreatedAtDesc()
+        List<Long> followerIds = getFollowersList(userId);
+        // sécurité : éviter les doublons
+        if (!followerIds.contains(userId)) {
+            followerIds.add(userId);
+        }
+        return postRepository.findByUserIdsOrderByCreatedAtDesc(followerIds)
                 .stream()
-                .filter(post -> followerIds.contains(post.getUserId()))
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
     }

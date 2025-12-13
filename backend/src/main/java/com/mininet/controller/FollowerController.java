@@ -16,28 +16,26 @@ public class FollowerController {
 
     // Port: send_addFollower
     @PostMapping("/add/{userId}/{followerIdToAdd}")
-    public ResponseEntity<?> addFollower(@PathVariable Long userId,
-                                         @PathVariable Long followerIdToAdd) {
+    public ResponseEntity<Void> addFollower(
+            @PathVariable Long userId,
+            @PathVariable Long followerIdToAdd) {
+
         try {
             followerManager.receiveAddFollower(userId, followerIdToAdd);
-            return ResponseEntity.ok("Follower added successfully");
+            return ResponseEntity.noContent().build(); // 204
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(400).body(e.getMessage());
+            return ResponseEntity.status(409).build(); // ⬅️ PAS DE BODY
         }
     }
 
-    // Port: send_listFollowers (display_followers_list)
-    @GetMapping("/list/{userId}")
+    // Port: send_listFollowers
+    @GetMapping("/followers/{userId}")
     public ResponseEntity<List<Long>> listFollowers(@PathVariable Long userId) {
-        List<Long> followers = followerManager.receiveListFollowers(userId);
-        return ResponseEntity.ok(followers);
+        return ResponseEntity.ok(followerManager.receiveListFollowers(userId));
     }
 
-    // Port: send_removeFollower
-    @DeleteMapping("/remove/{userId}/{followerIdToRemove}")
-    public ResponseEntity<?> removeFollower(@PathVariable Long userId,
-                                            @PathVariable Long followerIdToRemove) {
-        followerManager.receiveRemoveFollower(userId, followerIdToRemove);
-        return ResponseEntity.ok("Follower removed successfully");
+    @GetMapping("/following/{userId}")
+    public ResponseEntity<List<Long>> listFollowing(@PathVariable Long userId) {
+        return ResponseEntity.ok(followerManager.receiveListFollowing(userId));
     }
 }

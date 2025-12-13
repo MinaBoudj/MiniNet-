@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, Inject, OnInit, PLATFORM_ID} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Inject, OnInit, PLATFORM_ID, ChangeDetectorRef} from '@angular/core';
 import {FormsModule} from "@angular/forms";
 import {CommonModule, isPlatformBrowser} from "@angular/common";
 import {User} from "../../models/user.model";
@@ -27,6 +27,7 @@ export class FollowersComponent implements OnInit {
     private followerService: FollowerService,
     private userService: UserService,
     private router: Router,
+    private cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -49,7 +50,7 @@ export class FollowersComponent implements OnInit {
   }
 
   loadFollowers(): void {
-    this.followerService.listFollowers(this.currentUser.id).subscribe({
+    this.followerService.listFollowing(this.currentUser.id).subscribe({
       next: (ids: number[]) => {
         this.loadUsersFromIds(ids);
       }
@@ -57,11 +58,14 @@ export class FollowersComponent implements OnInit {
   }
 
   loadUsersFromIds(ids: number[]) {
-    this.followers = []; // reset
+    this.followers = [];
 
     ids.forEach(id => {
       this.userService.getUserById(id).subscribe({
-        next: user => this.followers.push(user),
+        next: user => {
+          this.followers = [...this.followers, user];
+          this.cdr.markForCheck();
+        },
         error: err => console.error("Erreur chargement user", err)
       });
     });

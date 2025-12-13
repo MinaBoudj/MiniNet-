@@ -34,6 +34,7 @@ interface FeedPostView {
 export class FeedComponent implements OnInit {
 
   posts: FeedPostView[] = [];
+  followingIds = new Set<number>();
 
   currentUserName = '';
   currentUserAvatarUrl = '';
@@ -76,6 +77,10 @@ export class FeedComponent implements OnInit {
     this.currentUserName = user.username;
     this.currentUserAvatarUrl = `https://i.pravatar.cc/150?u=${user.id}`;
 
+    this.followerService.listFollowing(this.currentUserId).subscribe(ids => {
+      this.followingIds = new Set(ids);
+    });
+
     this.loadPosts();
   }
 
@@ -91,6 +96,10 @@ export class FeedComponent implements OnInit {
         this.isLoadingPosts = false;
       }
     });
+  }
+
+  isFollowing(userId: number): boolean {
+    return this.followingIds.has(userId);
   }
 
   createPost(): void {
@@ -150,18 +159,13 @@ export class FeedComponent implements OnInit {
 
   followUser(user: User): void {
     this.followerService.addFollower(this.currentUserId, user.id).subscribe({
-      next: () => {
-        alert(`Vous suivez maintenant ${user.username}`);
-        // on peut recharger le feed pour voir ses posts
-        this.loadPosts();
-      },
-      error: err => {
-        console.error('Erreur addFollower :', err);
-        if (err.status === 400 || err.status === 409) {
+      next: followed => {
+        if (!followed) {
           alert("Vous suivez déjà cet utilisateur.");
-        } else {
-          alert("Erreur serveur lors de l'ajout du follower.");
+          return;
         }
+        alert(`Vous suivez maintenant ${user.username}`);
+        this.loadPosts();
       }
     });
   }

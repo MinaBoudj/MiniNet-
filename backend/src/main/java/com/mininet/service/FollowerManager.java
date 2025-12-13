@@ -30,22 +30,20 @@ public class FollowerManager {
         followerRepository.save(follower);
     }
 
-    // Port: receive_listFollowers
+    // Qui me suit (followers)
     public List<Long> receiveListFollowers(Long userId) {
-        return queryListFollower(userId);
+        return followerRepository.findByFollowerId(userId)
+                .stream()
+                .map(Follower::getUserId)
+                .collect(Collectors.toList());
     }
 
-    // Port: send_queryListFollower (calls DataBase)
-    private List<Long> queryListFollower(Long userId) {
+    // Qui je suis (following)
+    public List<Long> receiveListFollowing(Long userId) {
         return followerRepository.findByUserId(userId)
                 .stream()
                 .map(Follower::getFollowerId)
                 .collect(Collectors.toList());
     }
 
-    // Port: receive_removeFollower
-    public void receiveRemoveFollower(Long userId, Long followerIdToRemove) {
-        followerRepository.findByUserIdAndFollowerId(userId, followerIdToRemove)
-                .ifPresent(followerRepository::delete);
-    }
 }

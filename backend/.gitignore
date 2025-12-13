@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+.idea/
+.DS_Store
+
+build/
+node_modules/
+.gitlab-ci-local/
