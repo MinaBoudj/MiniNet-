@@ -14,11 +14,8 @@ export class PostService {
     return this.http.get<Post[]>(`/api/posts/followers/${userId}`);
   }
 
-  createPost(userId: number, content: string, imageUrl?: string, linkUrl?: string): Observable<Post> {
-    return this.http.post<Post>(`/api/posts/${userId}`, {
-      content,
-      imageUrl,
-      linkUrl
-    });
+  createPostWithImage(formData: FormData) {
+    return this.http.post('/api/posts/create', formData);
   }
+
 }

@@ -102,34 +102,6 @@ export class FeedComponent implements OnInit {
     return this.followingIds.has(userId);
   }
 
-  createPost(): void {
-    if (!this.newPostContent.trim()) return;
-
-    this.isPosting = true;
-    this.postService.createPost(
-      this.currentUserId,
-      this.newPostContent,
-      this.newPostImageUrl || undefined
-    ).subscribe({
-      next: (created: Post) => {
-        this.posts.unshift(this.mapPostToView(created));
-        this.newPostContent = '';
-        this.newPostImageUrl = '';
-        this.isPosting = false;
-      },
-      error: err => {
-        console.error('Erreur création post :', err);
-        this.isPosting = false;
-        alert('Erreur lors de la publication du post.');
-      }
-    });
-  }
-
-  toggleLike(post: FeedPostView): void {
-    post.liked = !post.liked;
-    post.likes += post.liked ? 1 : -1;
-  }
-
   // appelé à chaque changement dans la barre de recherche
   onSearchChange(value: string): void {
     this.searchTerm = value;

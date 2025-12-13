@@ -21,19 +21,13 @@ public class PostManager {
     private FollowerRepository followerRepository;
 
     // Port: receive_createPost
-    public PostDTO receiveCreatePost(Long userId, CreatePostRequest request) {
-        return queryCreatePost(userId, request);
-    }
-
-    // Port: send_queryCreatePost (calls DataBase)
-    private PostDTO queryCreatePost(Long userId, CreatePostRequest request) {
+    public void receiveCreatePost(Long userId, String content, String imageUrl) {
         Post post = new Post();
         post.setUserId(userId);
-        post.setContent(request.getContent());
-        post.setImageUrl(request.getImageUrl());
-        post.setLinkUrl(request.getLinkUrl());
-        Post savedPost = postRepository.save(post);
-        return convertToDTO(savedPost);
+        post.setContent(content);
+        post.setImageUrl(imageUrl);
+        post.setCreatedAt(System.currentTimeMillis());
+        postRepository.save(post);
     }
 
     // Port: receive_getFollowersPosts
@@ -59,7 +53,14 @@ public class PostManager {
     }
 
     private PostDTO convertToDTO(Post post) {
-        return new PostDTO(post.getId(), post.getUserId(), post.getContent(),
-                post.getImageUrl(), post.getLinkUrl(), post.getCreatedAt());
+        PostDTO dto = new PostDTO();
+        dto.setId(post.getId());
+        dto.setUserId(post.getUserId());
+        dto.setContent(post.getContent());
+        dto.setCreatedAt(post.getCreatedAt());
+        dto.setImageUrl(post.getImageUrl());
+
+        return dto;
     }
+
 }

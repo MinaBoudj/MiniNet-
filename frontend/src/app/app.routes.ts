@@ -4,6 +4,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { FeedComponent } from './pages/feed/feed.component';
 import { FollowersComponent } from './pages/followers/followers.component';
+import {CreatePostComponent} from "./pages/create-post/create-post.component";
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -13,6 +14,6 @@ export const routes: Routes = [
 
   { path: 'feed', component: FeedComponent },
   { path: 'followers', component: FollowersComponent },
-
+  { path: 'create', component: CreatePostComponent },
   { path: '**', redirectTo: 'login' }
 ];
