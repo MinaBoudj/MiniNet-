@@ -3,6 +3,27 @@
   box-sizing: border-box;
 }
 
+.sidebar {
+  border-right: 1px solid #e5e5e5;
+  background: white;
+  padding: 20px;
+  height: 80vh;
+  width: 90px;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.menu-item .icon {
+  width: 22px;
+  height: 22px;
+}
+
 .messages-page {
   display: flex;
   height: 100vh;
@@ -108,19 +129,15 @@
   background: #efefef;
 }
 
-/* Avatar */
 .avatar {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #dbdbdb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  color: #555;
+  object-fit: cover;
+  background-color: #e4e6eb;
   flex-shrink: 0;
 }
+
 
 /* Conversation text */
 .conv-info {
@@ -337,3 +354,4 @@
 .close-btn:hover {
   background: #e0e0e0;
 }
+

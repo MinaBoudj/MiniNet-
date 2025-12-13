@@ -10,11 +10,12 @@ import { isPlatformBrowser } from '@angular/common';
 import {User} from "../../models/user.model";
 import {FollowerService} from "../../services/follower/follower.service";
 import {UserService} from "../../services/user/user.service";
+import {Router, RouterLink} from "@angular/router";
 
 @Component({
   selector: 'app-messages',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './message.component.html',
   styleUrls: ['./message.component.css']
 })
@@ -38,6 +39,7 @@ export class MessageComponent implements OnInit {
     private msgService: MessageService,
     private followerService: FollowerService,
     private userService: UserService,
+    private router: Router,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -73,7 +75,6 @@ export class MessageComponent implements OnInit {
       this.openConversation(this.selectedConv!);
     });
   }
-
 
   openNewConversation() {
     this.showNewConvModal = true;
@@ -114,4 +115,10 @@ export class MessageComponent implements OnInit {
       });
     });
   }
+
+  logout(): void {
+    localStorage.removeItem('USER');
+    this.router.navigate(['/login']);
+  }
+
 }
