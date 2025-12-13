@@ -1,0 +1,34 @@
+<div class="create-post">
+
+  <h2>Créer une publication</h2>
+
+  <!-- Upload image -->
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+  />
+
+  <!-- Preview -->
+  <img
+    *ngIf="imagePreview"
+    [src]="imagePreview"
+    class="preview"
+  />
+
+  <!-- Texte -->
+  <textarea
+    placeholder="Écrivez une légende..."
+    [(ngModel)]="content"
+    rows="4"
+  ></textarea>
+
+  <!-- Publier -->
+  <button
+    [disabled]="!content.trim() || isPosting"
+    (click)="publish()"
+  >
+    {{ isPosting ? 'Publication...' : 'Publier' }}
+  </button>
+
+</div>
