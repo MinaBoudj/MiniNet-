@@ -5,27 +5,49 @@ TAII Wiame
 
 # PROJET MiniNet
 
-Mini Réseau Social Composé de Composants et Connecteurs
-##  Frontend
+MiniNet est une mini-application de réseau social conçue selon les principes d'architecture à base de composants et connecteurs (C&C). 
+Elle permet aux utilisateurs de s'inscrire, se connecter, poster des messages, suivre d'autres utilisateurs et échanger des messages privés.
 
-Le frontend de MiniNet est développé avec **Angular (Standalone Components)**.
+## Technologies utilisées
+- **Frontend** : Angular
+- **Backend** : Spring Boot, java 21
+- **Base de données** : H2 
 
-Il comprend :
-
-- Une **page de connexion (Login)** avec redirection vers le fil d’actualité (`/feed`)
-- Une **page d’inscription (Register)** avec formulaire utilisateur (`/register`)
-- Une **page Feed** affichée après la connexion (`/feed`)
-- Une navigation gérée par **Angular Router**
-
-### Lancer le frontend
-
-Dans le dossier du projet frontend :
+## Installation et exécution
+### Cloner le dépôt git
 
 ```bash
+git clone https://github.com/MinaBoudj/MiniNet-
+cd MiniNet-
+```
+### lancer le backend
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+### lancer le frontend
+dans un autre terminal
+```bash
+cd frontend
 npm install
-npm start
+ng serve
+```
 
-## L’application sera accessible sur :
- http://localhost:4200
+Ouvrir dans le navigateur : `http://localhost:4200`
 
+## Utilisateurs de test
 
+- Utilisateur 1 :
+  - Email : amina@gmail.com
+  - Mot de passe : amina
+  - Nom d'utilisateur : amina
+
+- Utilisateur 2 :
+  - Email : lina@gmail.com
+  - Mot de passe : lina
+  - Nom d'utilisateur : lina
+
+- Utilisateur 3 :
+  - Email : wiame@gmail.com
+  - Mot de passe : wiame
+  - Nom d'utilisateur : wiame

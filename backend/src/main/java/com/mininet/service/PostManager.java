@@ -1,7 +1,6 @@
 //Composant: Post Manager
 package com.mininet.service;
 
-import com.mininet.dto.CreatePostRequest;
 import com.mininet.dto.PostDTO;
 import com.mininet.entity.Post;
 import com.mininet.repository.PostRepository;
@@ -15,29 +14,21 @@ import java.util.stream.Collectors;
 @Service
 public class PostManager {
 
-    @Autowired
-    private PostRepository postRepository;
+    @Autowired private PostRepository postRepository;
 
-    @Autowired
-    private FollowerRepository followerRepository;
+    @Autowired private FollowerRepository followerRepository;
     
-    @Autowired
-    private UserRepository userRepository;
+    @Autowired private UserRepository userRepository;
 
     // Port: receive_createPost
-    public void receiveCreatePost(Long userId, String content, String imageUrl) {
-        Post post = new Post();
-        post.setUserId(userId);
-        post.setContent(content);
-        post.setImageUrl(imageUrl);
-        post.setCreatedAt(System.currentTimeMillis());
-        postRepository.save(post);
+    public void receive_createPost(Long userId, String content, String imageUrl) {
+        send_savePost(userId, content, imageUrl);
     }
 
     // Port: receive_getFollowersPosts
-    public List<PostDTO> receiveGetFollowersPosts(Long userId) {
+    public List<PostDTO> receive_getFollowersPosts(Long userId) {
 
-        List<Long> followerIds = getFollowersList(userId);
+        List<Long> followerIds = send_getFollowersList(userId);
         // sécurité : éviter les doublons
         if (!followerIds.contains(userId)) {
             followerIds.add(userId);
@@ -48,14 +39,24 @@ public class PostManager {
                 .collect(Collectors.toList());
     }
 
-    // Port: send_getFollowersList (calls Follower Manager via RPC)
-    private List<Long> getFollowersList(Long userId) {
+    // Port: send_getFollowersList
+    private List<Long> send_getFollowersList(Long userId) {
         return followerRepository.findByUserId(userId)
                 .stream()
                 .map(f -> f.getFollowerId())
                 .collect(Collectors.toList());
     }
-
+    
+    //Port send_savePost
+    public void send_savePost(Long userId, String content, String imageUrl) {
+        Post post = new Post();
+        post.setUserId(userId);
+        post.setContent(content);
+        post.setImageUrl(imageUrl);
+        post.setCreatedAt(System.currentTimeMillis());
+        postRepository.save(post);
+    }
+    
     private PostDTO convertToDTO(Post post) {
         PostDTO dto = new PostDTO();
         dto.setId(post.getId());
@@ -69,6 +70,4 @@ public class PostManager {
 
         return dto;
     }
-
-
 }

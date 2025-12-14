@@ -40,13 +40,13 @@ public class AuthController {
     // Port: search_user
     @GetMapping("/search")
     public ResponseEntity<?> searchUsers(@RequestParam String username) {
-        List<UserDTO> users = userManager.searchUsers(username);
+        List<UserDTO> users = userManager.send_searchUsers(username);
         return ResponseEntity.ok(users);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable Long id) {
-        return userManager.findUserById(id)
+        return userManager.send_queryFindUserById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }

@@ -50,14 +50,14 @@ public class PostController {
             imageUrl = "http://localhost:8080/uploads/" + filename;
         }
 
-        postManager.receiveCreatePost(userId, content, imageUrl);
+        postManager.receive_createPost(userId, content, imageUrl);
         return ResponseEntity.status(201).build();
     }
 
     // Port: send_getFollowersPosts (display_feed)
     @GetMapping("/followers/{userId}")
     public ResponseEntity<List<PostDTO>> getFeed(@PathVariable Long userId) {
-        List<PostDTO> posts = postManager.receiveGetFollowersPosts(userId);
+        List<PostDTO> posts = postManager.receive_getFollowersPosts(userId);
         return ResponseEntity.ok(posts);
     }
 }

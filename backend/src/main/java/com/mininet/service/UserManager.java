@@ -9,7 +9,6 @@ import com.mininet.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.nio.channels.FileChannel;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -22,7 +21,7 @@ public class UserManager {
 
     // Port: receive_login
     public Optional<UserDTO> receiveLogin(LoginRequest loginRequest) {
-        return queryLogin(loginRequest.getEmail(), loginRequest.getPassword());
+        return send_queryLogin(loginRequest.getEmail(), loginRequest.getPassword());
     }
 
     // Port: receive_register
@@ -33,13 +32,13 @@ public class UserManager {
         User user = new User();
         user.setEmail(registerRequest.getEmail());
         user.setUsername(registerRequest.getUsername());
-        user.setPassword(registerRequest.getPassword()); // TODO: Hash password
+        user.setPassword(registerRequest.getPassword());
         User savedUser = userRepository.save(user);
         return convertToDTO(savedUser);
     }
     
-    // Port: send_queryLogin (calls DataBase)
-    private Optional<UserDTO> queryLogin(String email, String password) {
+    // Port : send_queryLogin
+    private Optional<UserDTO> send_queryLogin(String email, String password) {
         Optional<User> user = userRepository.findByEmail(email);
         if (user.isPresent() && user.get().getPassword().equals(password)) {
             return Optional.of(convertToDTO(user.get()));
@@ -47,19 +46,19 @@ public class UserManager {
         return Optional.empty();
     }
 
-    // Port: send_queryFindUser (calls DataBase)
-    public Optional<UserDTO> findUserById(Long userId) {
+    // Port: send_queryFindUser
+    public Optional<UserDTO> send_queryFindUserById(Long userId) {
         return userRepository.findById(userId).map(this::convertToDTO);
     }
 
-    public List<UserDTO> searchUsers(String term) {
+    // Port: send_searchUsers
+    public List<UserDTO> send_searchUsers(String term) {
         return userRepository.findByUsernameContainingIgnoreCase(term)
                 .stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
     }
-
-
+    
     private UserDTO convertToDTO(User user) {
         return new UserDTO(user.getId(), user.getEmail(), user.getUsername(),
                 user.getBio(), user.getCreatedAt());

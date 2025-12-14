@@ -14,7 +14,7 @@ export class MessageService {
   send(data: {
     conversationId: number;
     senderId: number;
-    receiverId: number;
+    //receiverId: number;
     content: string;
   }) {
     return this.http.post('/api/messages/send', data);

@@ -68,7 +68,6 @@ export class MessageComponent implements OnInit {
     this.msgService.send({
       conversationId: this.selectedConv.id,
       senderId: this.currentUserId,
-      receiverId: this.selectedConv.otherUserId,
       content: this.newMessage
     }).subscribe(() => {
       this.newMessage = '';
